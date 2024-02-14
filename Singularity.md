@@ -19,10 +19,9 @@ Instead:
 
 #### You may need to configure Singularity to run on WSL Ubuntu
 
-Most features work out of the box in WSL, however anything requiring `systemd` will not because WSL Ubuntu doesn't use `systemd`.
-This includes starting instances as root because, if you are root, Singularity will
-try to use `systemd` to manage resources available to the instance. 
-You can prevent this by changing a line in the config file that has to do with cgroups (FIXME).
+Most features work out of the box in WSL, however anything requiring `systemd` will not work because WSL Ubuntu doesn't use `systemd`.
+This includes starting instances as root because, if you are root, Singularity will try to use `systemd` to manage resources available to the instance.
+You can prevent this by modifying singularity's config file (usually /etc/singularity/singularity.conf) so that "systemd cgroups = no".
  
 ## Why Singularity?
 
